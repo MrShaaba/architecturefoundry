@@ -1,0 +1,54 @@
+AWSTemplateFormatVersion: 2010-09-09
+Description: Notifications architecture
+Metadata:
+  AWSToolsMetrics:
+    AWSAgentToolkit: aws-cloudformation@3
+Resources:
+  Topic1:
+    Type: AWS::SNS::Topic
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: Publish notifications through an explicitly configured topic
+        must:
+          - Review permissions and subscriptions before deployment
+    Properties:
+      KmsMasterKeyId: alias/aws/sns
+      Tags:
+        - Key: env
+          Value: dev
+        - Key: owner
+          Value: workshop
+        - Key: cost-center
+          Value: development
+        - Key: project
+          Value: architecturefoundry
+  Topic2:
+    Type: AWS::SNS::Topic
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: Publish notifications through an explicitly configured topic
+        must:
+          - Review permissions and subscriptions before deployment
+    Properties:
+      TopicName: orders.fifo
+      FifoTopic: true
+      ContentBasedDeduplication: true
+      KmsMasterKeyId: alias/aws/sns
+      Tags:
+        - Key: env
+          Value: dev
+        - Key: owner
+          Value: workshop
+        - Key: cost-center
+          Value: development
+        - Key: project
+          Value: architecturefoundry
+Outputs:
+  Topic1Arn:
+    Description: ARN of Topic1
+    Value:
+      Ref: Topic1
+  Topic2Arn:
+    Description: ARN of Topic2
+    Value:
+      Ref: Topic2

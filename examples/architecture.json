@@ -1,0 +1,41 @@
+{
+  "format": "architecturefoundry/1",
+  "title": "Notifications architecture",
+  "region": "us-east-1",
+  "topics": [
+    {
+      "id": "Topic1",
+      "tfName": "Topic1",
+      "x": 100,
+      "y": 150,
+      "name": "",
+      "displayName": "",
+      "fifo": false,
+      "dedup": false,
+      "kms": "alias/aws/sns",
+      "tags": {
+        "env": "dev",
+        "owner": "workshop",
+        "cost-center": "development",
+        "project": "architecturefoundry"
+      }
+    },
+    {
+      "id": "Topic2",
+      "tfName": "Topic2",
+      "x": 350,
+      "y": 150,
+      "name": "orders.fifo",
+      "displayName": "",
+      "fifo": true,
+      "dedup": true,
+      "kms": "alias/aws/sns",
+      "tags": {
+        "env": "dev",
+        "owner": "workshop",
+        "cost-center": "development",
+        "project": "architecturefoundry"
+      }
+    }
+  ]
+}

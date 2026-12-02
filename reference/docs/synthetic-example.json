@@ -1,0 +1,52 @@
+{
+  "synthetic": true,
+  "nodes": [
+    {
+      "id": "source",
+      "outputs": {
+        "out": "number"
+      },
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "transform",
+      "inputs": {
+        "in": "number"
+      },
+      "outputs": {
+        "out": "text"
+      },
+      "position": [
+        200,
+        0
+      ]
+    },
+    {
+      "id": "sink",
+      "inputs": {
+        "in": "text"
+      },
+      "position": [
+        400,
+        0
+      ]
+    }
+  ],
+  "valid_edges": [
+    [
+      "source.out",
+      "transform.in"
+    ],
+    [
+      "transform.out",
+      "sink.in"
+    ]
+  ],
+  "invalid_edge": [
+    "source.out",
+    "sink.in"
+  ]
+}

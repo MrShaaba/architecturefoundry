@@ -1,0 +1,115 @@
+{
+  "version": 1,
+  "title": "Nested instrument pipeline",
+  "nodes": [
+    {
+      "id": "source",
+      "kind": "source",
+      "label": "Read sensor",
+      "x": 30,
+      "y": 100,
+      "inputs": {},
+      "outputs": {
+        "out": "number"
+      }
+    },
+    {
+      "id": "process",
+      "kind": "process",
+      "label": "Prepare reading",
+      "x": 350,
+      "y": 100,
+      "width": 620,
+      "height": 400,
+      "inputs": {
+        "in": "number"
+      },
+      "outputs": {
+        "out": "text"
+      }
+    },
+    {
+      "id": "format",
+      "kind": "transform",
+      "label": "Format reading",
+      "x": 520,
+      "y": 230,
+      "inputs": {
+        "in": "number"
+      },
+      "outputs": {
+        "out": "text"
+      },
+      "parentId": "process"
+    },
+    {
+      "id": "sink",
+      "kind": "sink",
+      "label": "Write report",
+      "x": 1060,
+      "y": 100,
+      "inputs": {
+        "in": "text"
+      },
+      "outputs": {}
+    },
+    {
+      "id": "block",
+      "kind": "source",
+      "label": "Blocked port",
+      "x": 374,
+      "y": 200,
+      "inputs": {},
+      "outputs": {
+        "out": "number"
+      },
+      "parentId": "process"
+    }
+  ],
+  "edges": [
+    {
+      "id": "external-in",
+      "from": {
+        "nodeId": "source",
+        "portId": "out"
+      },
+      "to": {
+        "nodeId": "process",
+        "portId": "in"
+      }
+    },
+    {
+      "id": "inside-in",
+      "from": {
+        "nodeId": "process",
+        "portId": "in"
+      },
+      "to": {
+        "nodeId": "format",
+        "portId": "in"
+      }
+    },
+    {
+      "id": "inside-out",
+      "from": {
+        "nodeId": "format",
+        "portId": "out"
+      },
+      "to": {
+        "nodeId": "process",
+        "portId": "out"
+      }
+    },
+    {
+      "id": "external-out",
+      "from": {
+        "nodeId": "process",
+        "portId": "out"
+      },
+      "to": {
+        "nodeId": "sink",
+        "portId": "in"
+      }
+    }
+  ]
+}

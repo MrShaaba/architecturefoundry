@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "title": "Instrument readings",
+  "nodes": [
+    {
+      "id": "source",
+      "kind": "source",
+      "label": "Read sensor",
+      "x": 60,
+      "y": 180,
+      "inputs": {},
+      "outputs": {
+        "out": "number"
+      }
+    },
+    {
+      "id": "transform",
+      "kind": "transform",
+      "label": "Format reading",
+      "x": 410,
+      "y": 180,
+      "inputs": {
+        "in": "number"
+      },
+      "outputs": {
+        "out": "text"
+      }
+    },
+    {
+      "id": "sink",
+      "kind": "sink",
+      "label": "Write report",
+      "x": 760,
+      "y": 180,
+      "inputs": {
+        "in": "text"
+      },
+      "outputs": {}
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge-1",
+      "from": {
+        "nodeId": "source",
+        "portId": "out"
+      },
+      "to": {
+        "nodeId": "transform",
+        "portId": "in"
+      }
+    },
+    {
+      "id": "edge-2",
+      "from": {
+        "nodeId": "transform",
+        "portId": "out"
+      },
+      "to": {
+        "nodeId": "sink",
+        "portId": "in"
+      }
+    }
+  ]
+}
